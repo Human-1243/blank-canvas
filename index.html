@@ -9,7 +9,20 @@
 
 <h1>Blank Canvas</h1>
 
+<script>
+  function populate() {
+    console.log("Populate called!");
 
+    let windowRelativeBottom =
+        document.documentElement.getBoundingClientRect().bottom;
+
+    console.log("Bottom:", windowRelativeBottom);
+    console.log("Height:", document.documentElement.clientHeight);
+}
+
+window.addEventListener('scroll', populate);
+populate();
+</script>
 
 </body>
 </html>
