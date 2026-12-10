@@ -14,17 +14,16 @@ p {
 }
 <script>
   function populate() {
-    console.log("Populate called!");
+    const doc = document.documentElement;
 
-    let windowRelativeBottom =
-        document.documentElement.getBoundingClientRect().bottom;
+    while (doc.scrollHeight < window.scrollY + window.innerHeight + 100) {
+      document.body.insertAdjacentHTML("beforeend", "<p> </p>");
+    }
+  }
 
-    console.log("Bottom:", windowRelativeBottom);
-    console.log("Height:", document.documentElement.clientHeight);
-}
+  window.addEventListener("scroll", populate);
 
-window.addEventListener('scroll', populate);
-populate();
+  populate();
 </script>
 
 </body>
