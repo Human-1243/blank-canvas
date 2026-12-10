@@ -16,8 +16,14 @@ p {
   function populate() {
     const doc = document.documentElement;
 
-    while (doc.scrollHeight < window.scrollY + window.innerHeight + 100) {
-      document.body.insertAdjacentHTML("beforeend", "<p> </p>");
+    while (
+      doc.scrollHeight < window.scrollY + window.innerHeight + 100
+    ) {
+      const space = document.createElement("div");
+
+      space.style.height = "100px";
+
+      document.body.appendChild(space);
     }
   }
 
@@ -25,6 +31,5 @@ p {
 
   populate();
 </script>
-
 </body>
 </html>
